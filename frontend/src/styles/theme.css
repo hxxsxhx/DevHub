@@ -1,0 +1,182 @@
+/* src/styles/theme.css */
+
+/* 전역 스타일 변수들 - Vuetify 테마와 연동 */
+:root {
+  /* 애니메이션 */
+  --theme-transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  
+  /* 그림자 */
+  --shadow-sm: 0 1px 2px 0 rgba(0, 0, 0, 0.05);
+  --shadow: 0 1px 3px 0 rgba(0, 0, 0, 0.1), 0 1px 2px 0 rgba(0, 0, 0, 0.06);
+  --shadow-md: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
+  --shadow-lg: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05);
+  --shadow-xl: 0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 10px 10px -5px rgba(0, 0, 0, 0.04);
+}
+
+/* 다크 모드에서 그림자 조정 */
+.v-theme--dark {
+  --shadow-sm: 0 1px 2px 0 rgba(0, 0, 0, 0.3);
+  --shadow: 0 1px 3px 0 rgba(0, 0, 0, 0.4), 0 1px 2px 0 rgba(0, 0, 0, 0.3);
+  --shadow-md: 0 4px 6px -1px rgba(0, 0, 0, 0.4), 0 2px 4px -1px rgba(0, 0, 0, 0.3);
+  --shadow-lg: 0 10px 15px -3px rgba(0, 0, 0, 0.4), 0 4px 6px -2px rgba(0, 0, 0, 0.3);
+  --shadow-xl: 0 20px 25px -5px rgba(0, 0, 0, 0.4), 0 10px 10px -5px rgba(0, 0, 0, 0.3);
+}
+
+/* 스크롤바 스타일링 */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: rgb(var(--v-theme-surface-light));
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgb(var(--v-theme-on-surface-variant));
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: rgb(var(--v-theme-primary));
+}
+
+/* 선택 텍스트 색상 */
+::selection {
+  background-color: rgba(var(--v-theme-primary), 0.3);
+  color: rgb(var(--v-theme-text-primary));
+}
+
+/* 포커스 아웃라인 */
+:focus-visible {
+  outline: 2px solid rgb(var(--v-theme-primary));
+  outline-offset: 2px;
+  border-radius: 4px;
+}
+
+/* 코드 블록 테마 */
+pre, code {
+  background-color: rgb(var(--v-theme-surface-variant));
+  color: rgb(var(--v-theme-text-primary));
+  border-radius: 6px;
+  transition: var(--theme-transition);
+}
+
+.v-theme--dark pre,
+.v-theme--dark code {
+  background-color: #1e293b;
+  color: #e2e8f0;
+}
+
+/* 애니메이션 효과 */
+.fade-enter-active,
+.fade-leave-active {
+  transition: var(--theme-transition);
+}
+
+.fade-enter-from,
+.fade-leave-to {
+  opacity: 0;
+  transform: translateY(10px);
+}
+
+/* 카드 스타일 */
+.theme-card {
+  background: rgb(var(--v-theme-surface));
+  border: 1px solid rgb(var(--v-theme-border-color));
+  border-radius: 12px;
+  box-shadow: var(--shadow);
+  transition: var(--theme-transition);
+}
+
+.theme-card:hover {
+  box-shadow: var(--shadow-md);
+  transform: translateY(-2px);
+}
+
+/* 버튼 스타일 확장 */
+.theme-btn {
+  background: rgb(var(--v-theme-surface));
+  color: rgb(var(--v-theme-text-primary));
+  border: 1px solid rgb(var(--v-theme-border-color));
+  transition: var(--theme-transition);
+}
+
+.theme-btn:hover {
+  background: rgb(var(--v-theme-surface-light));
+  border-color: rgb(var(--v-theme-primary));
+  color: rgb(var(--v-theme-primary));
+}
+
+/* 입력 필드 스타일 */
+.theme-input {
+  background: rgb(var(--v-theme-surface));
+  border: 1px solid rgb(var(--v-theme-border-color));
+  color: rgb(var(--v-theme-text-primary));
+  transition: var(--theme-transition);
+}
+
+.theme-input:focus {
+  border-color: rgb(var(--v-theme-primary));
+  box-shadow: 0 0 0 3px rgba(var(--v-theme-primary), 0.1);
+}
+
+.theme-input::placeholder {
+  color: rgb(var(--v-theme-text-disabled));
+}
+
+/* 테마 전환 애니메이션 */
+* {
+  transition: background-color 0.3s ease, color 0.3s ease, border-color 0.3s ease;
+}
+
+/* 페이지 배경 */
+.page-background {
+  background: rgb(var(--v-theme-background));
+  min-height: 100vh;
+  transition: var(--theme-transition);
+}
+
+/* 섹션 배경 */
+.section-background {
+  background: rgb(var(--v-theme-surface));
+  border: 1px solid rgb(var(--v-theme-border-color));
+  transition: var(--theme-transition);
+}
+
+/* 텍스트 스타일 */
+.text-primary {
+  color: rgb(var(--v-theme-text-primary)) !important;
+}
+
+.text-secondary {
+  color: rgb(var(--v-theme-text-secondary)) !important;
+}
+
+.text-disabled {
+  color: rgb(var(--v-theme-text-disabled)) !important;
+}
+
+/* 링크 스타일 */
+a {
+  color: rgb(var(--v-theme-primary));
+  transition: var(--theme-transition);
+}
+
+a:hover {
+  color: rgb(var(--v-theme-primary-darken-1));
+}
+
+/* 로딩 스피너 색상 */
+.v-progress-circular {
+  color: rgb(var(--v-theme-primary));
+}
+
+/* 테마 토글 애니메이션 */
+.theme-toggle-icon {
+  transition: transform 0.3s ease;
+}
+
+.theme-toggle-icon.rotate {
+  transform: rotate(180deg);
+}

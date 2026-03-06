@@ -1,0 +1,92 @@
+# ========================================
+# 민감한 정보 (API 키, 비밀번호 등)
+# ========================================
+.env
+.env.local
+.env.*.local
+
+# ========================================
+# Node.js 관련
+# ========================================
+node_modules/
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+lerna-debug.log*
+package-lock.json
+yarn.lock
+
+# ========================================
+# 빌드 결과물
+# ========================================
+dist/
+build/
+*.log
+
+# ========================================
+# IDE 및 에디터 설정
+# ========================================
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+.DS_Store
+
+# ========================================
+# OS 생성 파일
+# ========================================
+Thumbs.db
+Desktop.ini
+
+# ========================================
+# 데이터베이스
+# ========================================
+*.sqlite
+*.db
+
+# ========================================
+# 임시 파일
+# ========================================
+*.tmp
+*.temp
+.cache/
+
+# ========================================
+# Vue.js 관련 (Frontend)
+# ========================================
+.DS_Store
+/frontend/dist
+/frontend/node_modules
+
+# local env files
+/frontend/.env.local
+/frontend/.env.*.local
+
+# Log files
+/frontend/npm-debug.log*
+/frontend/yarn-debug.log*
+/frontend/yarn-error.log*
+/frontend/pnpm-debug.log*
+
+# Editor directories and files
+.idea
+.vscode
+*.suo
+*.ntvs*
+*.njsproj
+*.sln
+*.sw?
+
+# ========================================
+# Backend 관련
+# ========================================
+/backend/node_modules
+/backend/.env
+/backend/npm-debug.log*
+/backend/yarn-debug.log*
+
+# ========================================
+# Claude Code 설정
+# ========================================
+.claude/
